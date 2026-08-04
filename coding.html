@@ -1,0 +1,217 @@
+<!--
+
+길벗 수업(CSS) 7.2
+290p~303p
+
+그리드 레이아웃으로 2차원 레이아웃 설계하기
+이 속성은 웹 페이지에서 2차원 방식으로 레이아웃을 설계할 수있ㄸ도록 고안된 스타일 이다 그리드를 사용한다면 1차원 레이아웃인 플렉스 박스 보다 더 폭 넓게 레이아웃 설계가 가능하다
+행(row): 그리드 레이아웃에서 가로줄을 의미 한다
+열(column): 그리드 레이아웃에서 세로줄을 의미 한다
+그리드 셀(grid cell): 랭과 열이 만나 이루어지는 하나의 공간으 나타낸다
+그리드 갭(grid gap): 그리드 셀과 그리드 셀 사이의 간격을 의미 한다
+그리드 아이템(grid item): 그리드 셀 안에서 표현되는 콘텐츠를 의미 한다
+그리드 라인(grid line): 그리드 행과 열을 그리는 선을 의미 한다
+그리드 넘버(grid container): 그리드 라인에 붙는 번호
+그리드 컨테이너(grid container): 그리드 레이아웃의 전테 내용을 담고 있는 최상위 부모 요소 그리드와 관련한 낸용은 모두 그리드 컨테이너 안에 표현된다 
+
+기본 예제 코드 
+그리드 레이아웃을 학습할때 쓰게될 기본코드 플렉스 박스 레이아웃의 클래스명만 다르고 나머진 거의 같다-->
+
+<link rel="stylesheet" href="grid-basic.css">
+<body>
+    <div class="grid-container">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+        <div class="grid-item">item-4</div>
+    </div>
+</body>
+<!--
+그리드 레이아웃에서도 html 파일과 css코드를 분리 한다-->
+<style>
+.grid-item{
+    color:white;
+    background-color:#ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+</style>
+<!--
+기본 코드를 실행하면 그리드 아이템이 번갈아가면서 생삭이 적용된다
+
+그리드 레이아웃의 기본 속성
+display 속성
+그리드 레이아웃은 항상 display 속성값을 grid나 inline-grid로 지정하는것에서 시작한다
+해당 속성이 지정된 요소는 그리드 컨테이너가 되고, 자식요소는 그리드 아이템이 된다
+.grid-container{
+    display:grid;
+}
+기본 개념은 플렉스 박스 레이아웃의 display와 같아 설명은 생략한다
+
+grid-template-columns와 grid-template-rows 속성
+그리드 컨테이너의 기본 구성 요소는 행과 열 입다 따라서 행과 열을 생성하고 행과 열을 지정해 그리드 셀을 생성해야 한다 열은 grid-template-columns 속성
+행은 grid-template-rows 속성으로 생성하며 속성값은 공백으로 구분해 순서 대로 작성한다 앞에서 부터 1행 또는 1열의 값이 된다
+예를 들어 다음과 같이 코드를 작성하면 각각 100px 크기의 행과 열이 2개씩 만들어진다-->
+<style>
+    .grid-container{
+        display:grid;
+        grid-template-columns: 100px 100px;
+        grid-template-rows: 100px 100px;
+    }
+</style>
+<!--
+속성값에 auto 값도 사용할수 있다 auto 값을 지정하면 해당하는 행과 열의 크기를 그리드 컨테이너에 맞춰 자동으로 지정한다 다음과 같이 코드를 작성하면 2열의 너비가 그리드 컨테이너에 맞춰진다-->
+<style>
+.grid-container{
+    display:grid;
+    grid-template-columns:100px auto;
+    grid-template-rows:100px 100px;
+}
+</style>
+<!--
+grid-template-columns 속성과 grid-template-rows 속성은 다양한 방법으로 값을 적을 수 있다 
+예를 들어 두 열이나 행이 같은 크기일때는 repeat() 함수로 반복해 지정이 가능하다
+
+grid-template-columns:repeat(2, 100); /*100px 100px*/ /*
+grid-template-rows:repeat(2, 50px); /* 50px 50px *//*
+
+아니면 minmax() 함수로 열 또는 행 크기의 최솟값과 최대값을 지정할 수도 있다
+
+grid-template-columns:minmax(10px, 100) 100px; /*(최소 10px~최대 100px) 100px*/ /*
+grid-template-rows:minmax(10px, 50px) 100px; /*(최소 10px~최대 50px) 50px*//*
+
+또는 두 함수를 함께 사용할 수도 있다
+
+grid-template-columns:repeat(2, minmax(50px, 100px)); /* 두 열 최소 50px~최대 100px*//*
+grid-template-rows:repeat(2, minmax(10px, 50px)); /* 두 행 최소 10px~ 최대 50px *//*
+
+여려 방법중에서 하나를 골라 원하는 행과 열의 크기를 지정하면 된다 
+
+row-gap과 column-gap 속성
+그리그 갭은 행과 열이 만나 이루어지는 그리드 셀과 그리드 셀 사이의 간격인데 행과 행 사이의 간격은 row-gap 열과 열 사이의 간격은 columns-gap 속성으로 지정할 수 있다
+예를 들어 다음과 같이 코드를 쓰면 행과 행 사이의 간격은 10px 열과 열 사이의 간격은 20px이 된다-->
+<style>
+.grid-container{
+    row-gap:10px;
+    column-gap:20px;
+}
+</style>
+<!--
+그리드 레이아웃의 정렬 속성
+그리드 아이템을 정렬할 수 있는 속성을 공부
+
+align-items와 align-self 속성
+align-items 속성을 사용하면 그리드 셀의 높이가 그리드 아이템보다 클 때 각 그리드 아이템을 각 그리드 셀의 세로 방향으로 정렬할 수 있다 사용하는 속성값은 다음 표와 같다
+stretch - 그리드 아이템이 그리드 셀을 꽉 채우도록 크기를 늘린다
+start - 그리드 아이템을 그리드 셀의 맨 위에 배치한다
+center - 그리드 아이템을 그리드 셀의 세로 방향 중간에 배치한다
+end - 그리드 아이템을 그리드 셀의 맨 아래에 배치한다
+
+다음은 align-items 속성을 적용한 예제 코드-->
+<style>
+.grid-container{
+    align-items:stretch; /* start, center, end */
+}
+</style>
+<!--
+또한 align-items 속성으로 그리드 아이템을 한 번에 정렬하지 않고 그리드 아이템을 각각 정렬하고 싶다면 laign-self 속성을 사용한다 속성값은 align-items 속성과 같다
+
+justify-items와 justify-self 속성
+justify-items 속성은 그리드 아이템을 각 그리드 셀의 가로 방향으로 정렬한다 사용할 수 있는 속성값은 align-items 속성과 같고 정렬 방향만 다르다
+
+stretch - 그리드 아이템을 그리드 셀이 꽉 차도록 늘린다
+start - 그리드 아이템을 그리드 셀의 왼쪽 끝에 배치한다
+center - 그리드 아이템을 그리드 셀의 가로 방향 중간에 배치한다
+end - 그리드 아이템을 그리드 셀의 오른쪽 끝에 배치 한다
+
+다음은 justify-items 속성을 적용한 예제 코드이다-->
+<style>
+.grid-container{
+    justify-items:stretch; /* start, center, end */
+}
+</style>
+<!--
+justify-self 속성도 그리드 아이템을 개별로 정렬할 때 사용하는 속성이다 align-self 속성과 정렬 방향만 다르다 속성값은 justify-items 속성과 같다
+
+
+place-items와 place-self 속성
+place-items 속성은 align-items와 justify-items 속성을 place-self 속성은 align-self와 justify-self 속성을 한번에 사용할 수 있는 단축속성이다
+사용방법
+place-items:<align-items> <justify-items>;
+place-self:<align-self> <justify-self>;
+
+그리드 레이아웃의 배치 속성
+grid-template-areas와 grid-area 속성
+이 속성은 그리드 레이아웃의 행과 열을 이름으로 지정할 수 있다 
+
+다음처럼 grid-template-areas 속성을 사용하면 그리드 컨테이너에 그리드 레이아웃에 표시된 행 이름으 지정할 수 있다-->
+<style>
+.grid-container{
+    display:grid;
+    grid-template-areas:
+    "header header header"
+    "side content content"
+    "footer footer footer";
+}
+</style>
+<!--
+grid-template-areas 속성으로 이름을 지정하고 나면 grid-area 속성으로 이름을 그리드 아이템 배치할 수 있다-->
+<style>
+#header{
+    grid-area:header;
+}
+#siderbar{
+    grid-area:siderbar;
+}
+#content{
+    grid-area:content;
+}
+#footer{
+    grid-area:footer;
+}
+</style>
+<!--
+grid-column-start, grid-column-end, grid-row-start, grid-row-end 속성
+그리드 컨테이너를 구성하는 행과 열을 그리는 선을 그리드 라인이라고 한다 그리드 라인에는 고유한 번호가 있는데, 이를 그리드 넘버라고 한다
+
+grid-column-start, grid-column-end 속성은 그리드 넘버를 이용해 그리드 아이템의 열 시작 위치와 종료 위치를 지정한다 그리고 grid-row-start, grid-row-end 속성은 그리드 아이템의 행 시작 위치와
+종료 위치는 지정한다-->
+<style>
+.grid-container{
+    display:grid;
+    grid-template-columns:100px 100px 100px;
+    grid-template-rows:100px 100px 100px;
+}
+.grid-item:nth-child(1){
+    grid-column-start:1;
+    grid-column-end:3;
+}
+.grid-item:nth-child(2){
+    grid-column-start:3;
+    grid-column-end:4;
+}
+.grid-item:nth-child(3){
+    grid-row-start:2;
+    grid-row-end:4;
+}
+.grid-item:nth-child(4){
+    grid-column-start:2;
+    grid-column-end:4;
+    grid-row-start:2;
+    grid-row-end:4;
+}
+</style>
+<!--
+grid-column과 grid-row 속성
+grid-column 속성은 grid-column-start, grid-column-end 속성을 grid-rows 속성은 grid-row-start, grid-row-end 속성을 한번에 사용할 수 있는 속성이다 
+형식
+grid-column:<statr> <end>;
+grid-row:<start> <end>;
+
+또는 시작 번호부터 몇 개의 그리드 셀을 차지할지를 적어도 된다
+
+형식
+grid-column:<statr>/span <열 개수>;
+grid-row:<start>/span <행 개수>;
+-->
